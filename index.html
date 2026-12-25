@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="QAhD5JwT2xrl7gzKJ35tabmCZitB-qowbTe4pAL0jAU">
-<meta name="yandex-verification" content="436909d69dc0d07a">
+<meta name="yandex-verification" content="a870e44ba6038fd2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Орбита — 9 игр на двоих</title>
 <meta name="description" content="Орбита: 9 игр на двоих. Русская рулетка, минное поле, вращающиеся крестики-нолики и другое. С ботом или с другом.">
@@ -119,7 +119,7 @@ body.pk main{padding-bottom:170px}
 #rItems button{margin:0;padding:8px 6px;font-size:13px;background:#1d191c;color:#f1e9e4;border:1px solid #6b5a2c}
 #rItems button small{display:block;font-weight:400;font-size:11px;color:#b9a8a4}
 #circuit.bang{animation:bang .5s}#circuit.click{animation:clk .2s}
-@keyframes bang{0%{background:#fff;transform:translateX(-10px)}20%{background:#c0202c;transform:translateX(9px)}45%{transform:translateX(-6px)}70%{transform:translateX(4px)}100%{transform:none}}
+@keyframes bang{0%{background:#fff;transform:translateX(-10px)}20%{background:#c0202c;transform:translateX(9px)}45%{background:#c0202c;transform:translateX(-6px)}70%{background:#c0202c;transform:translateX(4px)}100%{transform:none}}
 @keyframes clk{50%{transform:scale(.985)}}
 @media(prefers-reduced-motion:reduce){#circuit,#circuit *{animation:none!important}}
 @media(prefers-reduced-motion:reduce){#board.orbiting{animation:none!important}}
@@ -146,7 +146,6 @@ body.pk main{padding-bottom:170px}
 .cell .ic,#board .cell.boom svg{vertical-align:middle}
 #tiles b .ic{width:34px;height:34px}#rps button .ic{width:48px;height:48px}
 .cell.boom::after{content:"";display:block;width:100%;height:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff7a3d'%3E%3Cpath d='M12 2l2 6 6-3-3 6 6 2-6 2 2 6-6-4-4 5v-6l-6 1 4-5-5-4 7 1Z'/%3E%3C/svg%3E") center/contain no-repeat}
-/* афиша */
 :root[data-theme="dark"]:not([data-skin="neon"]):not([data-skin="gold"]){--paper:#e8dfc9;--grid:#d6cbb0;--ink:#17130f;--mu:#5d5345;--card:#f3ecda;--ln:#17130f;--pen:#17130f;--x:#1c3f7c;--o:#bd2a17;--y:#a86f00;--ac:#bd2a17;--bad:#a11d0d;--hole:#e8dfc9;--wn:rgba(189,42,23,.18);color-scheme:light}
 body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");font-family:"PT Sans",system-ui,sans-serif}
 h1,h2,.st,.card h3,#hero h2,#tiles span{font-family:Oswald,"Roboto Condensed","Arial Narrow",sans-serif-condensed,sans-serif;text-transform:uppercase}
@@ -323,7 +322,6 @@ const KEY="igry-save";
 let pc,dc,S=null,slot="X",mode="bot",gid="",isHost=false,selG="ttt",rsm=false,live=false;
 let spinStamp="";
 
-/* сохранение партии на этом телефоне */
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY));}catch(e){return null;}};
 const save=()=>{if(mode!=="net"||!S)return;try{localStorage.setItem(KEY,JSON.stringify({gid,slot,S}));}catch(e){}};
 const wipe=()=>{try{localStorage.removeItem(KEY);}catch(e){}};
@@ -331,7 +329,6 @@ const wipe=()=>{try{localStorage.removeItem(KEY);}catch(e){}};
 const say=(t,bad)=>{const m=$("#msg");m.textContent=t||"";m.className="msg"+(bad?" bad":"");};
 function show(id){document.body.classList.toggle("ingame",id!=="menu");if(id!=="game"){$("#perks").hidden=true;document.body.classList.remove("pk");}document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==id);$("#home").hidden=id==="menu";}
 
-/* коды: SDP простым текстом base64, без символов, которые портят мессенджеры */
 const b64=u=>{let s="";u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/=+$/,"");};
 const unb64=t=>{t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";return Uint8Array.from(atob(t),c=>c.charCodeAt(0));};
 const err=e=>((e&&e.name?e.name:"ошибка")+(e&&e.message?": "+e.message:"")).slice(0,100);
@@ -346,7 +343,6 @@ async function dec(code){
   return{type:o.t,sdp:o.s};
 }
 
-/* соединение */
 function mk(){
   live=false;try{pc&&pc.close();}catch(e){}
   pc=new RTCPeerConnection({iceServers:ICE});
@@ -432,7 +428,6 @@ function lost(){
   if(S&&mode==="net"&&!$("#game").hidden)$("#rec").hidden=false;
 }
 
-/* режим с перками: всё состояние лежит в S и уходит другу целиком */
 const PK={extra:["⏩","Доп. ход",2],erase:["🧽","Ластик",3],cell:["➕","Клетка",2],line:["▦","Новый ряд",4],shield:["🛡","Броня",2],swap:["🔁","Рокировка",3]};
 const MAX=7;let sel=null,pick=-1;
 const other=p=>p==="X"?"O":"X";
@@ -449,7 +444,6 @@ function lineOf(p){
   }
   return null;
 }
-/* есть ли тройка клеток через i, где n знаков p, а остальные пустые */
 function near(i,p,n){
   const r0=i/S.w|0,c0=i%S.w;
   return D.some(([dr,dc])=>[0,1,2].some(k=>{
@@ -460,7 +454,6 @@ function near(i,p,n){
     return own===n&&free===3-n;
   }));
 }
-/* бонусы на новый раунд: серия побед и утешительный заряд проигравшему */
 function carry(old){
   const w=old.line&&old.b[old.line[0]];if(!w)return;
   const n=old.streak&&old.streak.p===w?old.streak.n+1:1;
@@ -483,7 +476,6 @@ function modPlace(i,w){
   if(S.over||S.turn!==w||S.b[i]!=="")return false;
   const block=near(i,other(w),2);
   S.b[i]=w;S.cur.push(i);S.seq++;S.note=null;
-  /* не больше +1 за ход, и только за ход знаком */
   if(!S.got&&!lineOf(w)&&(block||near(i,w,2))){
     S.got=true;
     if(S.en[w]<5){S.en[w]++;S.note=[w,block?"блок":"угрозу"];}
@@ -506,7 +498,6 @@ function canUse(k){
   if(k==="extra")return true;
   return S.b.some((v,i)=>canTarget(k,i,slot))&&(k!=="swap"||S.b.some(v=>v===other(slot)));
 }
-/* сдвиг индексов после расширения поля */
 function grow(top,left,bottom,right){
   const W=S.w+left+right,H=S.h+top+bottom,b=Array(W*H).fill("-");
   const mv=i=>((i/S.w|0)+top)*W+i%S.w+left;
@@ -521,7 +512,6 @@ function tapPerk(k){
   if(k==="extra"){S.moves=2;spend(k);after();return;}
   sel=sel===k?null:k;pick=-1;paint();
 }
-/* координаты r,c могут выходить за поле на одну клетку (пунктир) */
 function ghost(r,c){
   const out=[r<0,c<0,r>=S.h,c>=S.w],inside=!out.includes(true);
   if(sel==="line")return out.filter(Boolean).length===1&&((out[0]||out[2])?S.h<MAX:S.w<MAX);
@@ -689,7 +679,6 @@ function circuitBotMove(w){
   return circuitAction("foe",w);
 }
 
-/* игры */
 const fresh=(g,round=0,sc={X:0,O:0})=>GAMES[g].roulette?freshCircuit(round,sc):GAMES[g].mod?freshMod(round,sc):GAMES[g].rps
   ?{g,round,seq:0,ch:{X:null,O:null},over:false,win:null,sc}
   :{g,round,seq:0,b:Array(GAMES[g].R*GAMES[g].C).fill(""),turn:round%2?"O":"X",over:false,line:null,sc,
@@ -752,7 +741,6 @@ function tick(){
 }
 const canUndo=()=>mode==="bot"&&S&&!S.over&&["ttt","c4","go","spin","vanish"].includes(S.g)&&hist.length>0;
 function undo(){if(!canUndo())return;S=JSON.parse(hist.pop());paint();}
-/* статистика, достижения, темы */
 let ST={games:0,wins:0,streak:0,best:0,got:{},skin:"",asked:false},liveKey="",gameNo=0;
 try{Object.assign(ST,JSON.parse(localStorage.getItem("igry-stat"))||{});}catch(e){}
 const saveSt=()=>{try{localStorage.setItem("igry-stat",JSON.stringify(ST));}catch(e){}};
@@ -801,7 +789,6 @@ async function shareGame(){
   try{if(navigator.share){await navigator.share({text});return;}await navigator.clipboard.writeText(text);say("Текст скопирован.");}
   catch(e){if(!e||e.name!=="AbortError")say("Не получилось поделиться.",true);}
 }
-/* сложный бот: перебор вперёд для 3×3 и «четыре в ряд» */
 function search(w,depth,a,b){
   const G=GAMES[S.g],n=G.grav?G.C:G.R*G.C,order=[...Array(n).keys()];
   if(G.grav)order.sort((x,y)=>Math.abs(x-3)-Math.abs(y-3));
@@ -819,7 +806,6 @@ function search(w,depth,a,b){
   }
   return{v:move<0?0:best,m:move};
 }
-/* бот в режиме с перками: ластик против двойной угрозы и доп. ход ради победы */
 function botPerks(w){
   if(level===0||S.used)return null;
   const free=()=>S.b.map((v,i)=>v===""?i:-1).filter(i=>i>=0);
@@ -899,7 +885,6 @@ function again(){
 }
 function vsBot(g){mode="bot";slot="X";isHost=false;closeNet();S=fresh(g);say("");openGame();botKick();}
 
-/* синхронизация партии между телефонами */
 function tx(o){try{dc.send(JSON.stringify(o));}catch(e){if(live){live=false;lost();}}}
 function merge(R){
   if(!valid(R)||!S||R.g!==S.g)return;
@@ -927,7 +912,6 @@ function onmsg(e){
   }else if(m.t==="s"&&S)merge(m.S);
 }
 
-/* экран игры */
 let fxSeen="",AC=null;
 function sound(type){
   if(muted)return;
@@ -1050,7 +1034,6 @@ function paint(){
   if(G.rps)paintDuel();
 }
 
-/* запуск */
 const TILES=[
   ["spin","🪐","Поле крутится","#3b2a7a"],["vanish","👻","Только 3 знака","#155e63"],
   ["mine","💣","Скрытые мины","#7a3a14"],["mod","⚡","Перки и заряды","#6b1d5c"],
@@ -1079,7 +1062,6 @@ async function copy(el){
   catch(e){el.focus();el.select();say("Выделите код и скопируйте вручную.");}
 }
 $("#k1").onclick=()=>copy($("#c1"));$("#k2").onclick=()=>copy($("#c2"));
-/* СЮДА вставь свою ссылку на приём донатов */
 const DONATE_URL="https://pay.cloudtips.ru/p/3f1aebfd";
 [50,100,150,200,300,500].forEach(n=>{
   const b=document.createElement("button");b.className="alt";b.textContent=n+" ₽";
@@ -1117,7 +1099,6 @@ $("#bStat").onclick=()=>$("#stat").showModal();$("#sClose").onclick=()=>$("#stat
 $("#bShare").onclick=shareGame;
 $("#askYes").onclick=()=>{$("#ask").hidden=true;$("#don").showModal();};
 $("#askNo").onclick=()=>{$("#ask").hidden=true;};
-/* свои значки вместо эмодзи */
 const ICONS={"⚡": "<path d=\"M13 2 5 14h6l-1 8 9-13h-6Z\" fill=\"currentColor\" stroke=\"none\"/>", "♥": "<path d=\"M12 20C5 15 3 11.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 11.5 19 15 12 20Z\" fill=\"currentColor\" stroke=\"none\"/>", "❤": "<path d=\"M12 20C5 15 3 11.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 11.5 19 15 12 20Z\" fill=\"currentColor\" stroke=\"none\"/>", "♡": "<path d=\"M12 20C5 15 3 11.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 11.5 19 15 12 20Z\" />", "💛": "<path d=\"M12 20C5 15 3 11.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 11.5 19 15 12 20Z\" fill=\"#f2b705\" stroke=\"#f2b705\"/>", "🎉": "<path d=\"M4 20 9 8l7 7ZM14 6l1-3M17 9l4-2M18 14h3\" />", "🏆": "<path d=\"M7 4h10v5a5 5 0 0 1-10 0ZM7 6H4c0 3 1 4 3.500 4.500M17 6h3c0 3-1 4-3.500 4.500M12 14v4M8 20h8\" />", "🎲": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"7\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.3\" cy=\"9.5\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.3\" cy=\"14.5\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"17\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"7.7\" cy=\"14.5\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"7.7\" cy=\"9.5\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/>", "👥": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M3 20c0-7 12-7 12 0M16 14c4 0 5 3 5 6\" />", "✊": "<path d=\"M6 10l4-4 7 1 3 5-3 7H9l-4-4ZM10 6v5M14 7v5\" />", "✌": "<circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M8.500 8 20 18M8.500 16 20 6\" />", "✋": "<path d=\"M6 3h9l4 4v14H6ZM15 3v4h4M9 11h7M9 15h7\" />", "⏩": "<path d=\"M4 6l7 6-7 6ZM13 6l7 6-7 6Z\" fill=\"currentColor\" stroke=\"none\"/>", "🧽": "<path d=\"M4 15 13 5l7 6-8 9H8ZM9 10l7 6M12 20h9\" />", "➕": "<path d=\"M4 4h16v16H4ZM12 8v8M8 12h8\" />", "▦": "<path d=\"M4 4h16v16H4ZM4 10h16M4 16h16M10 4v16\" />", "🛡": "<path d=\"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6ZM9 12l2 2 4-4\" />", "🔁": "<path d=\"M5 9a7 7 0 0 1 13-1M18 3v5h-5M19 15a7 7 0 0 1-13 1M6 21v-5h5\" />", "🪞": "<ellipse cx=\"12\" cy=\"10\" rx=\"7\" ry=\"8\"/><path d=\"M12 18v4M8 22h8M9 8l4-3\" />", "🩸": "<path d=\"M12 3s7 8 7 12a7 7 0 0 1-14 0c0-4 7-12 7-12Z\" fill=\"currentColor\" stroke=\"none\"/>", "✉": "<path d=\"M3 6h18v12H3ZM3 7l9 7 9-7\" />", "🪐": "<circle cx=\"12\" cy=\"12\" r=\"6\"/><ellipse cx=\"12\" cy=\"12\" rx=\"11\" ry=\"3.5\" transform=\"rotate(-20 12 12)\"/>", "💥": "<path d=\"M12 2l2 6 6-3-3 6 6 2-6 2 2 6-6-4-4 5v-6l-6 1 4-5-5-4 7 1Z\" />", "📤": "<path d=\"M12 15V3M7 8l5-5 5 5M4 13v8h16v-8\" />", "🤖": "<path d=\"M5 8h14v11H5ZM12 8V4M2 12v4M22 12v4M9 16h6\" /><circle cx=\"9\" cy=\"12\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15\" cy=\"12\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/>", "👁": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z\" /><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "🃏": "<path d=\"M6 3h12v18H6ZM12 8l3 4-3 4-3-4Z\" />", "🌀": "<path d=\"M12 12a2 2 0 1 1 2 2 4 4 0 1 1-4-5 6 6 0 1 1-3 10A9 9 0 0 1 12 3\" />", "🧲": "<path d=\"M5 3v9a7 7 0 0 0 14 0V3h-4v9a3 3 0 0 1-6 0V3ZM5 7h4M15 7h4\" />", "🕷": "<circle cx=\"12\" cy=\"13\" r=\"4\"/><circle cx=\"12\" cy=\"7\" r=\"2\"/><path d=\"M8 11 3 8M8 13H2M8 15l-4 5M16 11l5-3M16 13h6M16 15l4 5\" />", "😈": "<circle cx=\"12\" cy=\"14\" r=\"7\"/><path d=\"M7 9 5 3l5 4M17 9l2-6-5 4M9 17q3 2 6 0M8 12l3 1M16 12l-3 1\" />", "🗜": "<path d=\"M7 3l8 12M17 3 9 15\" /><circle cx=\"7\" cy=\"18\" r=\"3\"/><circle cx=\"17\" cy=\"18\" r=\"3\"/>", "💉": "<path d=\"M4 20l4-4M7 13l4 4 9-9-4-4ZM14 2l8 8M10 12l2 2\" />", "🌫": "<path d=\"M3 7q4-3 9 0t9 0M3 12q4-3 9 0t9 0M3 17q4-3 9 0t9 0\" />", "🔴": "<path d=\"M15 3a9 9 0 1 0 6 14A8 8 0 0 1 15 3Z\" fill=\"#e0313f\" stroke=\"#e0313f\"/>", "🎁": "<path d=\"M4 10h16v11H4ZM3 7h18v3H3ZM12 7v14M12 7C5 7 7 0 12 7c5-7 7 0 0 0\" />", "🔇": "<path d=\"M3 9h4l5-5v16l-5-5H3ZM16 9l6 6M22 9l-6 6\" />", "🔊": "<path d=\"M3 9h4l5-5v16l-5-5H3ZM16 9q3 3 0 6M18 6q6 6 0 12\" />", "🥇": "<path d=\"M8 3l4 6 4-6\" /><circle cx=\"12\" cy=\"15\" r=\"6\"/><path d=\"M11 13h1.500v5\" />", "🏅": "<path d=\"M8 3l4 6 4-6\" /><circle cx=\"12\" cy=\"15\" r=\"6\"/><circle cx=\"12\" cy=\"15\" r=\"2.5\" fill=\"currentColor\" stroke=\"none\"/>", "🔥": "<path d=\"M12 22c-5 0-7-4-6-8 1-3 3-3 3-7 3 1 5 4 4 7 2 0 3-2 3-3 3 4 3 11-4 11Z\" />", "🧠": "<path d=\"M12 3l8 6-3 11H7L4 9ZM12 3v17M4 9l8 5 8-5\" />", "🎮": "<path d=\"M6 8h12l4 9-3 2-4-4H9l-4 4-3-2ZM8 10v4M6 12h4\" /><circle cx=\"16\" cy=\"11\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/>", "🔒": "<path d=\"M5 11h14v10H5ZM8 11V8a4 4 0 0 1 8 0v3\" /><circle cx=\"12\" cy=\"16\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/>", "👻": "<path d=\"M5 21V10a7 7 0 0 1 14 0v11l-3-2-2 2-2-2-2 2-2-2Z\" /><circle cx=\"9.5\" cy=\"10\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.5\" cy=\"10\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/>", "💣": "<circle cx=\"10\" cy=\"14\" r=\"7\"/><path d=\"M15 9l3-3q1-3 4-2\" />", "✖": "<path d=\"M5 5l14 14M19 5 5 19\" stroke-width=\"3.500\"/>", "⭕": "<circle cx=\"12\" cy=\"12\" r=\"8\" stroke-width=\"3.5\"/>", "🟡": "<circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"#f2b705\" stroke=\"#c98f00\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\" stroke=\"#c98f00\"/>"};
 const ICRE=new RegExp("("+Object.keys(ICONS).join("|")+")\uFE0F?","u");
 const svgIcon=k=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICONS[k]+"</svg>";
